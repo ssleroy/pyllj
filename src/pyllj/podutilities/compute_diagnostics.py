@@ -169,7 +169,7 @@ def compute_diagnostics( month:str, dataroot:str, clobber:bool=False ):
                     i = np.argwhere( np.logical_and( roots > 0.0, roots < 3.0e3 ) ).flatten()
                     roots = roots[i]
 
-                    #  Separate maxima. 
+                    #  Separate maxima from minima. 
 
                     fdd = fd.derivative()
                     deriv2 = fdd( roots )
@@ -188,7 +188,7 @@ def compute_diagnostics( month:str, dataroot:str, clobber:bool=False ):
                     #  Find wind maximum below 3 km height above the surface. 
 
                     imax = np.argmax( vals_maxima )
-                    root_max = roots[imax]
+                    root_max = roots_imax[imax]
                     wnd_max = vals_maxima[imax]
 
                     #  Find wind minima above the wind maximum. 
