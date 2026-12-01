@@ -318,7 +318,7 @@ def compute_diagnostics( month:str, dataroot:str, clobber:bool=False ):
     outs['lats'][:] = model.lats
     for i in range(ndays): 
         outs['date'][i,:] = datestrings[i]
-    outs['hour'][:] = np.arange( 0, 24, 3 )
+    outs['hour'][:] = np.linspace(0,24,num=ncd, endpoint=False)
     outs['height'][:] = llj_height[:]
     outs['wind'][:] = llj_wnd[:]
 
